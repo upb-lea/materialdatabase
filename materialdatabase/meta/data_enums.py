@@ -8,7 +8,7 @@ from typing import Any
 from materialdatabase.processing.utils.empirical import (
     steinmetz_qT,
     enhanced_steinmetz_qT,
-    temperature_enhanced_steinmetz_qT,
+    temperature_enhanced_steinmetz,
     te_steinmetz,
     fit_mu_abs_TDK_MDT,
     fit_mu_abs_LEA_MTB_MagNet,
@@ -38,7 +38,7 @@ class FitFunction(str, Enum):
             FitFunction.Steinmetz: steinmetz_qT,
             FitFunction.enhancedSteinmetz: enhanced_steinmetz_qT,
             FitFunction.te_steinmetz: te_steinmetz,
-            FitFunction.temperatureEnhancedSteinmetz: temperature_enhanced_steinmetz_qT,
+            FitFunction.temperatureEnhancedSteinmetz: temperature_enhanced_steinmetz,
             FitFunction.mu_abs_TDK_MDT: fit_mu_abs_TDK_MDT,
             FitFunction.mu_abs_LEA_MTB: fit_mu_abs_LEA_MTB_MagNet,
             FitFunction.mu_abs_MagNet: fit_mu_abs_LEA_MTB_MagNet,
