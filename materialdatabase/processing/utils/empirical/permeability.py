@@ -51,61 +51,6 @@ def steinmetz_qT(
     return steinmetz((f, b), alpha, beta, k)
 
 
-def enhanced_steinmetz(
-    fb: tuple[float | np.ndarray, float | np.ndarray],
-    alpha: float,
-    beta: float,
-    k: float,
-    k_b: float,
-    k_f: float,
-    k_alpha2: float,
-) -> float | np.ndarray:
-    """
-    Enhanced Steinmetz loss model with frequency and flux-density terms.
-
-    :param fb: Tuple (f, B) of frequency and magnetic flux density
-    :param alpha: Frequency exponent
-    :param beta: Flux density exponent
-    :param k: Base scaling factor
-    :param k_b: Flux density scaling factor
-    :param k_f: Frequency scaling factor
-    :param k_alpha2: Exponent for the frequency term
-    :return: Power loss density
-    """
-    f, b = fb
-    return (k + k_b * b + k_f * f**k_alpha2) * f**alpha * b**beta
-
-
-def enhanced_steinmetz_qT(
-    fTb: tuple[float | np.ndarray, float | np.ndarray, float | np.ndarray],
-    alpha: float,
-    beta: float,
-    k_b: float,
-    k_f: float,
-    k_alpha2: float,
-    c_0: float,
-    c_1: float,
-    c_2: float,
-) -> float | np.ndarray:
-    """
-    Temperature-dependent enhanced Steinmetz model.
-
-    :param fTb: Tuple (f, T, B) of frequency, temperature, and magnetic flux density
-    :param alpha: Frequency exponent
-    :param beta: Flux density exponent
-    :param k_b: Flux density scaling factor
-    :param k_f: Frequency scaling factor
-    :param k_alpha2: Exponent for the frequency term
-    :param c_0: Coefficient for the constant term in the temperature scaling
-    :param c_1: Coefficient for the linear term in the temperature scaling
-    :param c_2: Coefficient for the quadratic term in the temperature scaling
-    :return: Power loss density
-    """
-    f, T, b = fTb
-    k = quadratic_temperature(T, c_0, c_1, c_2)
-    return (k + k_b * b + k_f * f**k_alpha2) * f**alpha * b**beta
-
-
 def temperature_enhanced_steinmetz(
     fTb: tuple[float | np.ndarray, float | np.ndarray, float | np.ndarray],
     alpha: float,
@@ -141,43 +86,10 @@ def temperature_enhanced_steinmetz(
     T_n = T/100
     c_T = c_0 - c_1 * T_n + c_2 * T_n**2
     return (c_T + 
-            k_T_b * T_n * b_n + 
-            k_T_b2 * T_n * b_n**2 + 
-            k_T_f * T_n * f_n + 
-            k_T_f2 * T_n * f_n**2 + 
+            k_T_b * T_n * b_n + k_T_b2 * T_n * b_n**2 + 
+            k_T_f * T_n * f_n + k_T_f2 * T_n * f_n**2 + 
             k_T_f_b * f_n * b_n * T_n
             ) * f**alpha * b**beta
-
-
-def te_steinmetz(
-    fTb: tuple[float | np.ndarray, float | np.ndarray, float | np.ndarray],
-    alpha: float,
-    beta: float,
-    k_b: float,
-    k_f: float,
-    k_alpha2: float,
-    c_0: float,
-    c_1: float,
-    c_2: float,
-) -> float | np.ndarray:
-    """
-    Enhanced Steinmetz model with temperature-scaled frequency and flux density dependence.
-
-    :param fTb: Tuple (f, T, B) of frequency, temperature, and magnetic flux density
-    :param alpha: Frequency exponent
-    :param beta: Flux density exponent
-    :param k_b: Flux density scaling factor
-    :param k_f: Frequency scaling factor
-    :param k_alpha2: Exponent for the frequency term
-    :param c_0: Coefficient for the constant term in the temperature scaling
-    :param c_1: Coefficient for the linear term in the temperature scaling
-    :param c_2: Coefficient for the quadratic term in the temperature scaling
-    :return: Power loss density
-    """
-    f, T, b = fTb
-    norm_f = 100_000
-    c_T = c_0 - c_1 * T + c_2 * T**2
-    return (c_T + k_b * b * T + k_f * T * (f / norm_f) ** k_alpha2) * f**alpha * b**beta
 
 
 def fit_mu_abs_TDK_MDT(
